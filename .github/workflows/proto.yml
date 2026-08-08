@@ -1,0 +1,29 @@
+name: proto
+
+on:
+  push:
+    branches: [main, next]
+  pull_request:
+    types: [opened, reopened, synchronize]
+
+# Limits workflow concurrency to only the latest commit in the PR.
+concurrency:
+  group: "${{ github.workflow }} @ ${{ github.event.pull_request.head.label || github.head_ref || github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  breaking:
+    name: buf breaking
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: bufbuild/buf-action@v1
+        with:
+          setup_only: true
+
+      # Compares against the base branch, so a wire-incompatible edit — a renumbered field, a
+      # changed type, a removed or renamed RPC — fails the PR rather than being noticed once
+      # deployed clients start failing to decode.
+      - name: Check for breaking changes
+        run: buf breaking --against "https://github.com/${{ github.repository }}.git#branch=${{ github.event.pull_request.base.ref || github.ref_name }},subdir=proto"
+        working-directory: proto

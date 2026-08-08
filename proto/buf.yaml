@@ -1,0 +1,9 @@
+version: v2
+modules:
+  - path: proto
+breaking:
+  # WIRE_JSON covers everything that would break a deployed client: renumbered or retyped
+  # fields, removed or renamed messages, services and RPCs, and changed JSON names. It
+  # deliberately allows source-only churn such as reordering or comment edits.
+  use:
+    - WIRE_JSON
