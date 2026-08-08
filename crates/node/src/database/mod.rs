@@ -536,7 +536,7 @@ mod tests {
     /// truncation at the `i32::MAX` boundary.
     #[tokio::test]
     async fn test_block_context_round_trips_through_store_and_fetch() {
-        use miden_note_transport_proto::miden_note_transport::TransportNote;
+        use miden_note_transport_proto::v1::TransportNote;
 
         let db = Database::connect(DatabaseConfig::default(), Metrics::default().db)
             .await

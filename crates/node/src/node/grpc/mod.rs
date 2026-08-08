@@ -7,8 +7,8 @@ use std::time::Duration;
 
 use chrono::Utc;
 use miden_note_transport_proto::FILE_DESCRIPTOR_SET;
-use miden_note_transport_proto::miden_note_transport::miden_note_transport_server::MidenNoteTransportServer;
-use miden_note_transport_proto::miden_note_transport::{
+use miden_note_transport_proto::v1::miden_note_transport_server::MidenNoteTransportServer;
+use miden_note_transport_proto::v1::{
     FetchNotesRequest,
     FetchNotesResponse,
     SendNoteRequest,
@@ -141,7 +141,7 @@ impl StreamerCtx {
 }
 
 #[tonic::async_trait]
-impl miden_note_transport_proto::miden_note_transport::miden_note_transport_server::MidenNoteTransport
+impl miden_note_transport_proto::v1::miden_note_transport_server::MidenNoteTransport
     for GrpcServer
 {
     #[tracing::instrument(skip(self, request), fields(
@@ -343,8 +343,8 @@ impl Drop for StreamerCtx {
 mod tests {
     use std::sync::Arc;
 
-    use miden_note_transport_proto::miden_note_transport::FetchNotesRequest;
-    use miden_note_transport_proto::miden_note_transport::miden_note_transport_server::MidenNoteTransport;
+    use miden_note_transport_proto::v1::FetchNotesRequest;
+    use miden_note_transport_proto::v1::miden_note_transport_server::MidenNoteTransport;
 
     use super::*;
     use crate::database::{Database, DatabaseConfig};

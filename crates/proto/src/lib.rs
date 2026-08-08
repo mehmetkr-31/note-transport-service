@@ -13,6 +13,9 @@ pub const FILE_DESCRIPTOR_SET: &[u8] =
 // ================================================================================================
 
 // Convenient re-exports for commonly used types
-pub mod miden_note_transport {
-    pub use super::generated::miden_note_transport::*;
+//
+// Mirrors the Protobuf package, which is versioned so that a future `v2` can be served
+// side-by-side rather than replacing this one in place.
+pub mod v1 {
+    pub use super::generated::miden_note_transport_v1::*;
 }

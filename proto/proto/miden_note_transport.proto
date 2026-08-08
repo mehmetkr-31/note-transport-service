@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-package miden_note_transport;
+package miden.note_transport.v1;
 
 import "google/protobuf/timestamp.proto";
 import "google/protobuf/empty.proto";
